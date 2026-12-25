@@ -1,33 +1,43 @@
 import { Headset, Plus } from "lucide-react";
 import { ButtonLink } from "@/components/common/ButtonLink";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { faqs } from "@/data/home";
-import { products } from "@/data/products";
 import styles from "./Faq.module.css";
 
-const facts = [
-  { label: "Available now", value: products.map(({ name }) => name).join(", ") },
-  { label: "Quick read", value: "Two-page overview" },
-  { label: "First step", value: "Tell us how you work" },
-];
+interface FaqProps {
+  eyebrow: string;
+  description: string;
+  /** Short line in the contact card. */
+  invitation: string;
+  facts: readonly { label: string; value: string }[];
+  faqs: readonly { question: string; answer: string }[];
+  /** Pick the one that differs from the section above. */
+  background?: "white" | "tinted";
+}
 
-export function Faq() {
+export function Faq({
+  eyebrow,
+  description,
+  invitation,
+  facts,
+  faqs,
+  background = "tinted",
+}: FaqProps) {
   return (
-    <section className={styles.section} aria-labelledby="faq-title">
+    <section className={`${styles.section} ${styles[background]}`} aria-labelledby="faq-title">
       <div className={`container container-wide ${styles.layout}`}>
         <div className={styles.side}>
           <SectionHeading
             id="faq-title"
-            eyebrow="Before you choose"
+            eyebrow={eyebrow}
             title="Frequently asked questions"
-            description="The things business owners often want to know first. If your question is not here, send it to our team."
+            description={description}
           />
           <div className={styles.card}>
             <h3 className={styles.cardTitle}>
               <Headset size={24} className={styles.cardIcon} aria-hidden />
               Still have a question?
             </h3>
-            <p>We are happy to talk about your business and how OnePOS could fit.</p>
+            <p>{invitation}</p>
             <dl className={styles.facts}>
               {facts.map(({ label, value }) => (
                 <div key={label} className={styles.fact}>

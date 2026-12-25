@@ -1,5 +1,8 @@
 .section {
   padding-block: var(--space-20);
+}
+
+.tinted {
   background: var(--background-secondary);
 }
 
@@ -23,6 +26,10 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   background: var(--background-primary);
+}
+
+.white .card {
+  background: var(--background-secondary);
 }
 
 .cardTitle {

@@ -4,8 +4,8 @@ import styles from "./ButtonLink.module.css";
 
 interface ButtonLinkProps {
   href: string;
-  /** "outline" is for navy surfaces only. */
-  variant?: "primary" | "outline";
+  /** "outline" is for navy and teal surfaces, "light" for teal ones. */
+  variant?: "primary" | "outline" | "light";
   /** Save the linked file instead of opening it. */
   download?: boolean;
   children: ReactNode;

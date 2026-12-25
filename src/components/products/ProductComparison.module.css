@@ -1,0 +1,240 @@
+.section {
+  padding-block: var(--space-20);
+}
+
+.heading {
+  composes: heading from "./ProductAreas.module.css";
+}
+
+.title {
+  composes: title from "./ProductAreas.module.css";
+}
+
+.description {
+  composes: description from "./ProductAreas.module.css";
+}
+
+.table {
+  width: 100%;
+  margin-top: var(--space-12);
+  text-align: left;
+}
+
+.need {
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.needInner,
+.valueText {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.needIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  color: var(--brand-teal);
+}
+
+.value {
+  color: var(--text-secondary);
+}
+
+.value:last-child {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  font-weight: var(--font-weight-medium);
+}
+
+.check {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--brand-aqua);
+  color: var(--brand-navy);
+}
+
+/* Phones and tablets: one card per need, each value with its own label */
+@media (max-width: 959px) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  /* Hidden visually only: the column names stay available to screen readers. */
+  .head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .row {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+  }
+
+  .row + .row {
+    margin-top: var(--space-4);
+  }
+
+  .need,
+  .value {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .need {
+    background: var(--background-secondary);
+  }
+
+  .value + .value {
+    border-top: 1px solid var(--border-color);
+  }
+
+  .valueLabel {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .value:last-child .valueLabel {
+    color: var(--text-on-navy-secondary);
+  }
+
+  .value:not(:last-child) .valueText {
+    color: var(--text-primary);
+  }
+}
+
+@media (min-width: 960px) {
+  .table {
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+  }
+
+  .needsLabel {
+    width: 22%;
+    padding-bottom: var(--space-6);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    vertical-align: bottom;
+  }
+
+  .option {
+    position: relative;
+    padding: var(--space-8) var(--space-6) var(--space-6);
+    border-left: var(--space-3) solid var(--background-primary);
+    /* The left border is the column gap, so the left corners add its width. */
+    border-top-left-radius: calc(var(--radius-md) + var(--space-3)) var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+    background: var(--background-secondary);
+    background-clip: padding-box;
+    color: var(--text-primary);
+    vertical-align: top;
+  }
+
+  .option:last-child {
+    width: 34%;
+    background-color: var(--brand-navy);
+    color: var(--text-on-navy);
+  }
+
+  .optionIcon {
+    display: grid;
+    place-items: center;
+    width: var(--space-12);
+    height: var(--space-12);
+    border-radius: var(--radius-md);
+    background: var(--border-color);
+    color: var(--brand-navy);
+  }
+
+  .option:last-child .optionIcon {
+    background: var(--brand-teal);
+    color: var(--text-on-navy);
+  }
+
+  .number,
+  .optionName {
+    display: block;
+  }
+
+  .number {
+    margin-top: var(--space-4);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+  }
+
+  .option:last-child .number {
+    color: var(--brand-aqua);
+  }
+
+  .optionName {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Sits on the gap between two columns. */
+  .arrow {
+    position: absolute;
+    z-index: 1;
+    top: 40px;
+    left: calc(var(--space-3) / -2);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    background: var(--background-primary);
+    color: var(--brand-teal);
+    transform: translateX(-50%);
+  }
+
+  .need,
+  .value {
+    padding-block: var(--space-4);
+    /* A shadow, unlike a border, stays out of the column gap. */
+    box-shadow: inset 0 1px var(--border-color);
+  }
+
+  .value {
+    padding-inline: var(--space-6);
+    border-left: var(--space-3) solid var(--background-primary);
+    background: var(--background-secondary);
+    background-clip: padding-box;
+  }
+
+  .value:last-child {
+    background-clip: padding-box;
+    box-shadow: inset 0 1px var(--border-navy);
+  }
+
+  .row:last-child .value {
+    border-bottom-right-radius: var(--radius-md);
+    border-bottom-left-radius: calc(var(--radius-md) + var(--space-3)) var(--radius-md);
+  }
+
+  .valueLabel {
+    display: none;
+  }
+}

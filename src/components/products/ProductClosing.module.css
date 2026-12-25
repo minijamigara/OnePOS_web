@@ -1,0 +1,89 @@
+.section {
+  --focus-color: var(--text-on-navy);
+
+  position: relative;
+  padding-block: var(--space-20);
+  overflow: hidden;
+  background: var(--brand-teal);
+  color: var(--text-on-navy);
+}
+
+.watermark {
+  display: none;
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.content {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.title {
+  max-width: 11em;
+  color: inherit;
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Keeps the capitals of the brand name. */
+.brand {
+  color: var(--brand-navy);
+  text-transform: none;
+}
+
+.description {
+  max-width: 45ch;
+  color: inherit;
+  font-size: var(--font-size-lg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (min-width: 960px) {
+  .section {
+    background: linear-gradient(100deg, var(--brand-teal) 55%, var(--brand-teal-dark));
+  }
+
+  .layout {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  /* Darker than the banner, so text on top stays readable. */
+  .watermark {
+    position: absolute;
+    bottom: -90px;
+    left: -110px;
+    display: block;
+    width: 380px;
+    height: 380px;
+    color: var(--brand-navy);
+    opacity: 0.12;
+    transform: rotate(-12deg);
+  }
+}

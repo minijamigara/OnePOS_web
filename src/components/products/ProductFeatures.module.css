@@ -1,0 +1,224 @@
+.section {
+  padding-block: var(--space-20);
+  background: var(--background-secondary);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.intro {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  max-width: 42rem;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.label,
+.count {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+}
+
+.label {
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+}
+
+.count {
+  background: var(--border-color);
+  color: var(--brand-navy);
+}
+
+.title {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.description {
+  font-size: var(--font-size-lg);
+}
+
+.rack {
+  --rack-gap: var(--space-6);
+
+  display: grid;
+  gap: var(--space-12) var(--rack-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each slot draws its piece of rail; neighbouring pieces meet in the gap. */
+.slot {
+  position: relative;
+  padding-top: var(--space-12);
+}
+
+.slot::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: calc(var(--rack-gap) / -2);
+  left: calc(var(--rack-gap) / -2);
+  height: 8px;
+  background: linear-gradient(var(--border-color), var(--text-secondary));
+}
+
+.hanging {
+  position: relative;
+  height: 100%;
+  /* The card's mask would cut off its own shadow, so it sits here. */
+  filter: drop-shadow(0 4px 10px rgb(11 41 66 / 14%));
+  transform-origin: 50% -42px;
+  transition: transform var(--motion-slow) ease-out;
+}
+
+.slot:nth-child(odd) .hanging:hover {
+  transform: rotate(-1.2deg);
+}
+
+.slot:nth-child(even) .hanging:hover {
+  transform: rotate(1.2deg);
+}
+
+.hook {
+  position: absolute;
+  z-index: 1;
+  top: -48px;
+  left: 50%;
+  width: 24px;
+  height: 76px;
+  margin-left: -12px;
+  stroke: var(--brand-navy);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+
+.card {
+  --stub-height: 57px;
+  --notch: 8px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-12) var(--space-6) 0;
+  border-radius: var(--radius-md);
+  background: var(--background-primary);
+  /* Ticket notches where the stub tears off */
+  mask:
+    radial-gradient(
+      circle var(--notch) at 0 calc(100% - var(--stub-height)),
+      transparent 98%,
+      #000
+    ),
+    radial-gradient(
+      circle var(--notch) at 100% calc(100% - var(--stub-height)),
+      transparent 98%,
+      #000
+    );
+  mask-composite: intersect;
+}
+
+.hole {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--text-secondary);
+  transform: translateX(-50%);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--background-tertiary);
+  color: var(--brand-teal);
+}
+
+.number {
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-bold);
+}
+
+.card p {
+  padding-bottom: var(--space-3);
+}
+
+.cardTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.stub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--stub-height);
+  flex-shrink: 0;
+  margin-top: auto;
+  border-top: 2px dashed var(--border-color);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.barcode {
+  width: 96px;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--text-primary) 0 2px,
+    transparent 2px 4px,
+    var(--text-primary) 4px 5px,
+    transparent 5px 8px,
+    var(--text-primary) 8px 11px,
+    transparent 11px 13px
+  );
+}
+
+@media (min-width: 640px) {
+  .rack {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-16);
+  }
+
+  .intro {
+    position: sticky;
+    top: var(--space-12);
+    align-self: start;
+  }
+}

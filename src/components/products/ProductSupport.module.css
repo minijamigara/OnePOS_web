@@ -1,0 +1,76 @@
+.section {
+  padding-block: var(--space-20);
+  background: var(--background-secondary);
+}
+
+.layout {
+  display: grid;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  text-wrap: balance;
+}
+
+.description {
+  font-size: var(--font-size-lg);
+}
+
+.points {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.point {
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--brand-teal);
+}
+
+.pointTitle {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.download {
+  padding-block: var(--space-2);
+  color: var(--brand-teal-dark);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+
+  .image {
+    height: 100%;
+    object-fit: cover;
+  }
+}

@@ -28,3 +28,13 @@
 .outline:active {
   background: var(--border-navy);
 }
+
+.light {
+  background: var(--background-primary);
+  color: var(--brand-teal-dark);
+}
+
+.light:hover,
+.light:active {
+  background: var(--background-tertiary);
+}

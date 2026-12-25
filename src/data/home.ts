@@ -1,3 +1,5 @@
+import { products } from "./products";
+
 // DRAFT COPY: review before launch.
 
 // Image paths are relative to /public. Sources: IMAGE_CREDITS.md.
@@ -48,38 +50,49 @@ export const reasons = [
   "Set up services and prices to suit how you work.",
 ] as const;
 
-export const faqs = [
-  {
-    question: "What is OnePOS?",
-    answer:
-      "OnePOS is a software and technology company. We build a portfolio of products, each focused on a particular kind of business.",
-  },
-  {
-    question: "Which products are available?",
-    answer:
-      "Laundry POS, our point of sale software for laundry businesses, is the first product in the portfolio.",
-  },
-  {
-    question: "Is OnePOS only for laundries?",
-    answer:
-      "No. Laundry POS is one product under the OnePOS brand, and the portfolio is designed to grow into other industries.",
-  },
-  {
-    question: "What does Laundry POS help with?",
-    answer:
-      "It supports an order from the moment it arrives at the counter, through cleaning, pressing and folding, to collection and payment.",
-  },
-  {
-    question: "Is there something I can share with my team?",
-    answer:
-      "Yes. Our two-page company overview is a PDF you can download from this page or send on WhatsApp.",
-  },
-  {
-    question: "How do I get started?",
-    answer:
-      "Contact our team and tell us about your business. We will help you work out whether OnePOS is right for you.",
-  },
-] as const;
+export const homeFaq = {
+  eyebrow: "Before you choose",
+  description:
+    "The things business owners often want to know first. If your question is not here, send it to our team.",
+  invitation: "We are happy to talk about your business and how OnePOS could fit.",
+  facts: [
+    { label: "Available now", value: products.map(({ name }) => name).join(", ") },
+    { label: "Quick read", value: "Two-page overview" },
+    { label: "First step", value: "Tell us how you work" },
+  ],
+  faqs: [
+    {
+      question: "What is OnePOS?",
+      answer:
+        "OnePOS is a software and technology company. We build a portfolio of products, each focused on a particular kind of business.",
+    },
+    {
+      question: "Which products are available?",
+      answer:
+        "Laundry POS, our point of sale software for laundry businesses, is the first product in the portfolio.",
+    },
+    {
+      question: "Is OnePOS only for laundries?",
+      answer:
+        "No. Laundry POS is one product under the OnePOS brand, and the portfolio is designed to grow into other industries.",
+    },
+    {
+      question: "What does Laundry POS help with?",
+      answer:
+        "It supports an order from the moment it arrives at the counter, through cleaning, pressing and folding, to collection and payment.",
+    },
+    {
+      question: "Is there something I can share with my team?",
+      answer:
+        "Yes. Our two-page company overview is a PDF you can download from this page or send on WhatsApp.",
+    },
+    {
+      question: "How do I get started?",
+      answer:
+        "Contact our team and tell us about your business. We will help you work out whether OnePOS is right for you.",
+    },
+  ],
+};
 
 // Illustrative figures for the hero tiles, labelled as examples on the page.
 export const exampleOrders = [
