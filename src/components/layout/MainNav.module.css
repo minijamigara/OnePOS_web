@@ -1,0 +1,83 @@
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: var(--brand-navy);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--brand-teal);
+}
+
+@media (max-width: 959px) {
+  .nav {
+    /* The button comes last on screen, after "Contact us". */
+    order: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding-right: var(--space-2);
+    background: var(--background-tertiary);
+  }
+
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--brand-navy);
+    cursor: pointer;
+  }
+
+  /* Opens below the bar and scrolls if the screen is short. */
+  .links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    max-height: calc(100dvh - var(--header-height));
+    padding: var(--space-2) var(--space-6) var(--space-4);
+    overflow-y: auto;
+    border-top: 1px solid var(--border-color);
+    background: var(--background-primary);
+    box-shadow: 0 var(--space-4) var(--space-6) rgb(11 41 66 / 15%);
+  }
+
+  .open {
+    display: block;
+  }
+
+  .links > li + li {
+    border-top: 1px solid var(--border-color);
+  }
+
+  .link {
+    display: block;
+    padding-block: var(--space-3);
+  }
+}
+
+@media (min-width: 960px) {
+  .nav {
+    padding-inline: var(--space-16);
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-8);
+  }
+}

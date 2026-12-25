@@ -54,3 +54,19 @@
 .link:hover {
   background: var(--background-tertiary);
 }
+
+/* Inside the phone menu the product links open in place. */
+@media (max-width: 959px) {
+  .button {
+    justify-content: space-between;
+    width: 100%;
+    padding-block: var(--space-3);
+  }
+
+  .menu {
+    position: static;
+    padding: 0 0 var(--space-2) var(--space-4);
+    border: 0;
+    box-shadow: none;
+  }
+}

@@ -193,3 +193,18 @@
     border-top: 1px solid var(--border-navy);
   }
 }
+
+/* Taller links are easier to tap. */
+@media (max-width: 959px) {
+  .links,
+  .policies {
+    row-gap: 0;
+  }
+
+  .links a,
+  .policies a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
