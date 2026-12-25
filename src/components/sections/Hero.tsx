@@ -7,7 +7,6 @@ import styles from "./Hero.module.css";
 import { HeroReceipt } from "./HeroReceipt";
 import { HeroStatus } from "./HeroStatus";
 
-const productHref = `/products/${laundryPos.slug}`;
 const readyOrders = exampleOrders.find(({ label }) => label === "Ready")?.value;
 
 export function Hero() {
@@ -16,7 +15,7 @@ export function Hero() {
       <div className="container container-wide">
         <div className={styles.grid}>
           <div className={`${styles.tile} ${styles.main}`}>
-            <Link href={productHref} className={styles.announcement}>
+            <Link href={laundryPos.href} className={styles.announcement}>
               Introducing <span className={styles.badge}>{laundryPos.name}</span>
             </Link>
             <p className={styles.eyebrow}>Software for everyday businesses</p>
@@ -32,8 +31,8 @@ export function Hero() {
               admin and more time with customers.
             </p>
             <div className={styles.actions}>
-              <ButtonLink href="/products">
-                Explore products <ArrowRight size={18} aria-hidden />
+              <ButtonLink href={laundryPos.href}>
+                Explore {laundryPos.name} <ArrowRight size={18} aria-hidden />
               </ButtonLink>
               <ButtonLink href="/contact" variant="outline">
                 Contact us
@@ -50,7 +49,7 @@ export function Hero() {
             <div className={styles.readyBody}>
               <p className={styles.number}>{readyOrders}</p>
               <p className={styles.readyTitle}>example orders</p>
-              <Link href={productHref} className={styles.readyLink}>
+              <Link href={laundryPos.href} className={styles.readyLink}>
                 {laundryPos.name} <ChevronRight size={16} aria-hidden />
               </Link>
             </div>

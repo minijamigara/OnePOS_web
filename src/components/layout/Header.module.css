@@ -26,13 +26,13 @@
   list-style: none;
 }
 
-.links a {
+.links > li > a {
   color: var(--brand-navy);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
 }
 
-.links a:hover {
+.links > li > a:hover {
   color: var(--brand-teal);
 }
 

@@ -21,7 +21,7 @@ export function Workflow() {
         <Carousel
           label="Laundry order stages"
           action={
-            <Link href={`/products/${laundryPos.slug}`} className={styles.link}>
+            <Link href={laundryPos.href} className={styles.link}>
               See {laundryPos.name}
             </Link>
           }

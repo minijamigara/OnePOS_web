@@ -45,7 +45,7 @@ Open <http://localhost:3000>.
 public/            Logo, favicon and images
 src/
   app/             Routes, root layout and global styles
-  components/      common, layout, sections and products components
+  components/      common, layout and sections components
   data/            Products, navigation and company content
   features/        Self-contained features, such as the contact form
   styles/          Design tokens (tokens.css)
@@ -57,10 +57,14 @@ src/
 | Path | Page |
 | --- | --- |
 | `/` | Home |
-| `/products` | Product portfolio |
-| `/products/laundry-pos` | Laundry POS |
+| `/laundry-pos` | Laundry POS |
 | `/about` | About |
 | `/contact` | Contact |
+
+## Adding a product
+
+1. Add the product to `src/data/products.ts` and include it in the `products` list. It then appears in the header menu and footer.
+2. Create its page at the matching path, for example `src/app/salon-pos/page.tsx` for `/salon-pos`.
 
 ## Design system
 

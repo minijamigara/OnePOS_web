@@ -2,11 +2,9 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { company } from "@/data/company";
-import { navigation } from "@/data/navigation";
+import { navigation, productLinks } from "@/data/navigation";
 import styles from "./Header.module.css";
-
-// Contact is shown as the button on the right instead of a plain link.
-const links = navigation.filter(({ href }) => href !== "/contact");
+import { NavDropdown } from "./NavDropdown";
 
 export function Header() {
   return (
@@ -16,9 +14,13 @@ export function Header() {
       </Link>
       <nav aria-label="Main" className={styles.nav}>
         <ul className={styles.links}>
-          {links.map(({ label, href }) => (
-            <li key={href}>
-              <Link href={href}>{label}</Link>
+          {navigation.map(({ label, href }) => (
+            <li key={label}>
+              {href ? (
+                <Link href={href}>{label}</Link>
+              ) : (
+                <NavDropdown label={label} links={productLinks} />
+              )}
             </li>
           ))}
         </ul>
