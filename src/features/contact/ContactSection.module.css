@@ -1,0 +1,177 @@
+.section {
+  padding-block: var(--space-20);
+  background: var(--brand-navy);
+  color: var(--text-on-navy-secondary);
+}
+
+.layout {
+  display: grid;
+  align-items: start;
+  gap: var(--space-16);
+}
+
+.direct {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.title {
+  color: var(--text-on-navy);
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.description {
+  max-width: 48ch;
+  color: inherit;
+  font-size: var(--font-size-lg);
+}
+
+.channels,
+.tipList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channels {
+  border-top: 1px solid var(--border-navy);
+}
+
+.channel {
+  border-bottom: 1px solid var(--border-navy);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--surface-navy-raised);
+  color: var(--brand-aqua);
+}
+
+.channel:first-child .icon {
+  background: var(--brand-teal);
+  color: var(--text-on-navy);
+}
+
+.channelText {
+  flex: 1;
+  min-width: 0;
+}
+
+.channelLabel {
+  display: block;
+  font-size: var(--font-size-sm);
+}
+
+.value {
+  color: var(--text-on-navy);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  flex-shrink: 0;
+}
+
+a.row:hover .value,
+a.row:hover .arrow {
+  color: var(--brand-aqua);
+}
+
+.address,
+.tip {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.address {
+  font-style: normal;
+}
+
+.accent {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--brand-aqua);
+}
+
+.tips {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--surface-navy-raised);
+}
+
+.tipsTitle {
+  margin-bottom: var(--space-3);
+  color: var(--text-on-navy);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tipList {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.printer {
+  composes: printer from "../../components/sections/HeroReceipt.module.css";
+}
+
+.light {
+  composes: light from "../../components/sections/HeroReceipt.module.css";
+}
+
+.slot {
+  composes: slot from "../../components/sections/HeroReceipt.module.css";
+}
+
+.paper {
+  --tooth: 16px;
+  --focus-color: var(--brand-teal);
+
+  margin: calc(-1 * var(--space-2)) var(--space-3) 0;
+  padding: var(--space-12) clamp(var(--space-4), 4vw, var(--space-12));
+  background: var(--background-primary);
+  color: var(--text-secondary);
+  /* Torn bottom edge */
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) + 1px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom /
+      var(--tooth) var(--tooth) repeat-x;
+}
+
+.formTitle {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-2xl);
+}
+
+.formAccent {
+  color: var(--brand-teal);
+}
+
+.formNote {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 2px dashed var(--border-color);
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}

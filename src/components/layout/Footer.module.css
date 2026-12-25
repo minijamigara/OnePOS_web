@@ -127,19 +127,38 @@
   list-style: none;
 }
 
-.links a {
+.links a,
+.policies a {
   color: var(--text-on-navy-secondary);
   text-decoration: none;
 }
 
-.links a:hover {
+.links a:hover,
+.policies a:hover {
   color: var(--brand-aqua);
   text-decoration: underline;
 }
 
+.social {
+  color: var(--text-on-navy-secondary);
+}
+
 .bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-8);
   padding-block: var(--space-6);
   font-size: var(--font-size-sm);
+}
+
+.policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 @media (min-width: 1100px) {
@@ -172,5 +191,20 @@
 
   .bottom {
     border-top: 1px solid var(--border-navy);
+  }
+}
+
+/* Taller links are easier to tap. */
+@media (max-width: 959px) {
+  .links,
+  .policies {
+    row-gap: 0;
+  }
+
+  .links a,
+  .policies a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

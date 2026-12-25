@@ -1,8 +1,10 @@
 import { ArrowUp, MessageCircle } from "lucide-react";
 import Link from "next/link";
+import { SocialLinks } from "@/components/common/SocialLinks";
 import { brochure } from "@/data/brochure";
 import { company } from "@/data/company";
 import { productLinks } from "@/data/navigation";
+import { policies } from "@/data/policies";
 import styles from "./Footer.module.css";
 
 const columns = [
@@ -45,6 +47,7 @@ export function Footer() {
               <span className={styles.contactAction}>Contact our team</span>
             </span>
           </Link>
+          <SocialLinks className={styles.social} />
         </div>
 
         <div className={styles.divider}>
@@ -84,6 +87,13 @@ export function Footer() {
       </div>
       <div className={`container container-wide ${styles.bottom}`}>
         <p className={styles.text}>© {company.name}</p>
+        <ul className={styles.policies}>
+          {policies.map(({ id, title }) => (
+            <li key={id}>
+              <Link href={`/about#${id}`}>{title}</Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

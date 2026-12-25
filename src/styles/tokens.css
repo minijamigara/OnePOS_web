@@ -20,6 +20,7 @@
   /* Typography */
   --text-primary: #172b3a;
   --text-secondary: #526575;
+  --error-color: #b42318;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -55,8 +56,16 @@
   --container-width: 1120px;
   --container-width-wide: 1648px;
 
+  --header-height: 66px;
+
   /* Interaction */
   --focus-color: var(--brand-teal);
   --motion-fast: 150ms;
   --motion-slow: 600ms;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --header-height: 74px;
+  }
 }
