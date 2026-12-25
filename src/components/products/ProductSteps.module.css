@@ -1,0 +1,183 @@
+.section {
+  padding-block: var(--space-20);
+  background: var(--background-secondary);
+}
+
+.labels {
+  composes: labels from "./ProductFeatures.module.css";
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+
+.label {
+  composes: label from "./ProductFeatures.module.css";
+}
+
+.count {
+  composes: count from "./ProductFeatures.module.css";
+}
+
+.heading {
+  composes: heading from "./ProductAreas.module.css";
+}
+
+.title {
+  composes: title from "./ProductAreas.module.css";
+}
+
+.description {
+  composes: description from "./ProductAreas.module.css";
+}
+
+.steps {
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+  view-timeline-name: --product-steps;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--space-4);
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.marker {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--brand-navy);
+  border-radius: var(--radius-full);
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+}
+
+.line {
+  position: relative;
+  flex: 1;
+  width: 2px;
+  min-height: var(--space-6);
+  background: var(--border-color);
+}
+
+.line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--brand-teal);
+  transform-origin: 0 0;
+
+  --fill-from: scaleY(0);
+}
+
+.live {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--brand-teal);
+  color: var(--text-on-navy);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-bottom: var(--space-8);
+}
+
+.number {
+  color: var(--brand-teal-dark);
+  font-weight: var(--font-weight-bold);
+}
+
+.stepTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: 1100px) {
+  .steps {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: var(--space-2);
+  }
+
+  .step {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  .track {
+    flex-direction: row;
+    padding-bottom: 0;
+  }
+
+  .line {
+    width: auto;
+    height: 2px;
+    min-height: 0;
+  }
+
+  .line::after {
+    --fill-from: scaleX(0);
+  }
+
+  .body {
+    padding-right: var(--space-6);
+    padding-bottom: 0;
+  }
+}
+
+/* Steps light up in turn on scroll. Without support, they all start lit. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .marker,
+    .line::after {
+      --start: calc(18% + var(--step) * 7%);
+
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --product-steps;
+      animation-range: cover var(--start) cover calc(var(--start) + 7%);
+    }
+
+    .marker {
+      animation-name: light;
+      animation-range: cover calc(var(--start) - 2%) cover var(--start);
+    }
+
+    .line::after {
+      animation-name: fill;
+    }
+  }
+}
+
+@keyframes light {
+  from {
+    border-color: var(--border-color);
+    background: var(--background-primary);
+    color: var(--text-secondary);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: var(--fill-from);
+  }
+}

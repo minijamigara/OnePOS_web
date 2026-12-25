@@ -45,7 +45,7 @@ Open <http://localhost:3000>.
 public/            Logo, favicon and images
 src/
   app/             Routes, root layout and global styles
-  components/      common, layout and sections components
+  components/      common, layout, sections and products components
   data/            Products, navigation and company content
   features/        Self-contained features, such as the contact form
   styles/          Design tokens (tokens.css)

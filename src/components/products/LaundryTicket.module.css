@@ -1,0 +1,105 @@
+.wrapper {
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+}
+
+.printer {
+  composes: printer from "../sections/HeroReceipt.module.css";
+}
+
+.light {
+  composes: light from "../sections/HeroReceipt.module.css";
+}
+
+.slot {
+  composes: slot from "../sections/HeroReceipt.module.css";
+}
+
+.paper {
+  --tooth: 12px;
+
+  margin: calc(-1 * var(--space-2)) var(--space-8) 0;
+  padding: var(--space-8) var(--space-6);
+  background: var(--background-primary);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  transform: rotate(-2deg);
+  transform-origin: top;
+  /* Torn bottom edge */
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) + 1px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom /
+      var(--tooth) var(--tooth) repeat-x;
+}
+
+.brand,
+.caption {
+  text-align: center;
+}
+
+.brand {
+  color: var(--brand-navy);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.caption {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px dashed var(--text-secondary);
+}
+
+.title {
+  margin-block: var(--space-4) var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.detail {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+}
+
+.dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--text-secondary);
+}
+
+.value {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+  padding-block: var(--space-4);
+  border-top: 1px dashed var(--text-secondary);
+}
+
+.barcode {
+  width: 120px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--text-primary) 0 2px,
+    transparent 2px 4px,
+    var(--text-primary) 4px 5px,
+    transparent 5px 9px
+  );
+}
+
+.done {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--brand-aqua);
+  color: var(--brand-navy);
+}

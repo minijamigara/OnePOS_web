@@ -1,0 +1,42 @@
+.section {
+  padding-bottom: var(--space-20);
+}
+
+.banner {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--brand-navy);
+}
+
+.title {
+  padding: var(--space-8) var(--space-6);
+  color: var(--text-on-navy);
+  font-size: var(--font-size-2xl);
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  /* Fades the top edge into the navy panel. */
+  mask-image: linear-gradient(transparent, #000 25%);
+}
+
+@media (min-width: 960px) {
+  .banner {
+    grid-template-columns: 38% 62%;
+    align-items: center;
+  }
+
+  .title {
+    padding: var(--space-12);
+  }
+
+  .image {
+    height: 460px;
+    mask-image: linear-gradient(90deg, transparent, #000 35%);
+  }
+}
