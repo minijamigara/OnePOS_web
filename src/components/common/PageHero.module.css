@@ -1,0 +1,21 @@
+.hero {
+  padding-block: var(--space-20);
+  background: var(--brand-navy);
+}
+
+.inner {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+}
+
+.title {
+  color: var(--background-primary);
+  font-size: var(--font-size-2xl);
+}
+
+.description {
+  max-width: 60ch;
+  color: var(--background-tertiary);
+  font-size: var(--font-size-lg);
+}
