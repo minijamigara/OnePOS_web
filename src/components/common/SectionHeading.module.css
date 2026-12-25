@@ -1,0 +1,21 @@
+.heading {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: 42rem;
+}
+
+.eyebrow {
+  color: var(--brand-teal-dark);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  text-wrap: balance;
+}
+
+.description {
+  font-size: var(--font-size-lg);
+}

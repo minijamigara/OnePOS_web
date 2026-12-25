@@ -1,0 +1,203 @@
+.section {
+  padding-block: var(--space-20);
+  background: var(--background-secondary);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--background-primary);
+}
+
+.score {
+  color: var(--brand-navy);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.outOf {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.stars {
+  display: flex;
+  gap: var(--space-1);
+  color: var(--brand-teal);
+}
+
+.starFilled {
+  fill: currentColor;
+}
+
+.ratingSource {
+  font-size: var(--font-size-sm);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--space-6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--background-primary);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  margin: 0;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.quoteIcon {
+  flex-shrink: 0;
+  width: var(--space-8);
+  height: var(--space-8);
+  color: var(--brand-teal);
+  fill: currentColor;
+  transform: rotate(180deg); /* opening marks */
+}
+
+.category {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--background-tertiary);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.quote {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-full);
+  background: var(--background-tertiary);
+  color: var(--brand-navy);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.name,
+.role {
+  display: block;
+}
+
+.name {
+  color: var(--brand-navy);
+  font-weight: var(--font-weight-semibold);
+}
+
+.role {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* The first review is the large navy card. */
+.card:first-child {
+  border-color: transparent;
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      color-mix(in srgb, var(--brand-teal) 60%, transparent),
+      transparent 55%
+    ),
+    var(--brand-navy);
+}
+
+.card:first-child .quoteIcon {
+  width: var(--space-12);
+  height: var(--space-12);
+  color: var(--brand-aqua);
+}
+
+.card:first-child .category {
+  background: var(--border-navy);
+  color: var(--text-on-navy);
+}
+
+.card:first-child .quote {
+  color: var(--text-on-navy);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+}
+
+.card:first-child .avatar {
+  background: var(--brand-teal);
+  color: var(--text-on-navy);
+}
+
+.card:first-child .name {
+  color: var(--text-on-navy);
+}
+
+.card:first-child .role {
+  color: var(--text-on-navy-secondary);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: 1.15fr 1fr 1fr;
+  }
+
+  .card:first-child {
+    grid-column: 1;
+    grid-row: span 2;
+    padding: var(--space-12) var(--space-8);
+  }
+}

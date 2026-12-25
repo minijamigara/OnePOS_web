@@ -9,7 +9,7 @@ interface PageHeroProps {
 
 export function PageHero({ title, description, children }: PageHeroProps) {
   return (
-    <section className={styles.hero}>
+    <section className={`on-navy ${styles.hero}`}>
       <div className={`container ${styles.inner}`}>
         <h1 className={styles.title}>{title}</h1>
         <p className={styles.description}>{description}</p>

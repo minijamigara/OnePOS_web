@@ -1,0 +1,62 @@
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block: var(--space-8);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  padding: 0;
+  border: 1px solid var(--text-secondary);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--brand-navy);
+  cursor: pointer;
+  transition: background-color var(--motion-fast);
+}
+
+.button:hover {
+  background: var(--background-tertiary);
+}
+
+.button[aria-disabled="true"] {
+  border-color: var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.track {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  list-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track > * {
+  flex: 0 0 min(400px, 88%);
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+}

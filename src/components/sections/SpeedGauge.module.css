@@ -1,0 +1,86 @@
+.gauge {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.gradientStart {
+  stop-color: var(--background-tertiary);
+}
+
+.gradientEnd {
+  stop-color: var(--brand-aqua);
+}
+
+.track,
+.fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 15;
+}
+
+.track {
+  stroke: var(--border-navy);
+}
+
+.fill {
+  transition: stroke-dasharray var(--motion-slow) ease-out;
+}
+
+.tick,
+.majorTick {
+  stroke: var(--text-on-navy-secondary);
+  stroke-linecap: round;
+  stroke-width: 2;
+  opacity: 0.5;
+}
+
+.majorTick {
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.stop circle,
+.activeStop circle {
+  fill: var(--brand-navy);
+  stroke: var(--text-on-navy-secondary);
+  stroke-width: 3;
+}
+
+.activeStop circle {
+  fill: var(--brand-aqua);
+}
+
+.stop text,
+.activeStop text {
+  fill: var(--text-on-navy-secondary);
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
+}
+
+.activeStop text {
+  fill: var(--brand-aqua);
+}
+
+.needle {
+  fill: var(--text-on-navy);
+  transform-origin: 200px 200px;
+  transition: transform var(--motion-slow) ease-out;
+}
+
+.hub {
+  fill: var(--brand-navy);
+  stroke: var(--brand-aqua);
+  stroke-width: 6;
+}
+
+.hubCenter {
+  fill: var(--text-on-navy);
+}
+
+.level {
+  fill: var(--text-on-navy);
+  font-size: 56px;
+  font-weight: var(--font-weight-bold);
+}

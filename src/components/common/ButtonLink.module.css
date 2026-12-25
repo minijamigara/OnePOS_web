@@ -3,13 +3,28 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  background: var(--brand-teal);
-  color: var(--background-primary);
+  color: var(--text-on-navy);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
+  transition: background-color var(--motion-fast);
 }
 
-.button:hover {
-  text-decoration: underline;
+.primary {
+  background: var(--brand-teal);
+}
+
+.primary:hover,
+.primary:active {
+  background: var(--brand-teal-dark);
+}
+
+.outline {
+  border-color: var(--text-on-navy-secondary);
+}
+
+.outline:hover,
+.outline:active {
+  background: var(--border-navy);
 }

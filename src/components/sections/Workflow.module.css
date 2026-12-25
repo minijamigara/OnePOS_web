@@ -1,0 +1,73 @@
+.section {
+  padding-block: var(--space-20);
+}
+
+.heading {
+  display: grid;
+  gap: var(--space-4) var(--space-12);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+}
+
+.description {
+  max-width: 60ch;
+  font-size: var(--font-size-lg);
+}
+
+.link {
+  color: var(--brand-teal);
+  font-weight: var(--font-weight-semibold);
+  text-underline-offset: var(--space-1);
+}
+
+.card {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--background-tertiary);
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* Tinted paper strip with a torn right edge */
+.panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  width: 44%;
+  padding: var(--space-6);
+  background: var(--background-tertiary);
+  clip-path: polygon(
+    0 0, 96% 0, 98% 6%, 95% 13%, 97% 21%, 94% 29%, 98% 37%, 96% 45%, 99% 53%, 95% 61%, 97% 69%,
+    94% 77%, 98% 85%, 95% 93%, 97% 100%, 0 100%
+  );
+}
+
+.panel p {
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.cardTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.card:nth-child(even) .panel {
+  background: color-mix(in srgb, var(--brand-aqua) 25%, white);
+}
+
+@media (min-width: 960px) {
+  .heading {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+  }
+}

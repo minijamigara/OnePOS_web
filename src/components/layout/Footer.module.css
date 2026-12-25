@@ -1,9 +1,176 @@
 .footer {
-  padding-block: var(--space-8);
+  border-top: 1px solid var(--border-navy);
   background: var(--brand-navy);
 }
 
+.layout {
+  display: grid;
+  gap: var(--space-12);
+  padding-block: var(--space-16);
+}
+
+.brand {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 24rem;
+}
+
+.logo {
+  color: var(--text-on-navy);
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.tagline {
+  color: var(--text-on-navy);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
 .text {
-  color: var(--background-tertiary);
+  color: var(--text-on-navy-secondary);
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  color: var(--text-on-navy);
+  text-decoration: none;
+}
+
+.contactIcon {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--brand-teal) 35%, transparent);
+  color: var(--brand-aqua);
+}
+
+.contactLabel,
+.contactAction {
+  display: block;
+}
+
+.contactLabel {
+  color: var(--text-on-navy-secondary);
   font-size: var(--font-size-sm);
+}
+
+.contactAction {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.contact:hover .contactAction {
+  color: var(--brand-aqua);
+}
+
+/* A line with the "Go up" pill on it: across on small screens, down on large. */
+.divider {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--border-navy);
+}
+
+.goUp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--text-on-navy-secondary);
+  border-radius: var(--radius-full);
+  background: var(--brand-navy);
+  color: var(--text-on-navy);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--motion-fast);
+}
+
+.goUp:hover {
+  background: var(--border-navy);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-8) var(--space-6);
+}
+
+.columnTitle {
+  color: var(--text-on-navy);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.links {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  color: var(--text-on-navy-secondary);
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--brand-aqua);
+  text-decoration: underline;
+}
+
+.bottom {
+  padding-block: var(--space-6);
+  font-size: var(--font-size-sm);
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: 24rem auto 1fr;
+    gap: var(--space-16);
+    padding-block: 0;
+  }
+
+  .brand,
+  .columns {
+    padding-block: var(--space-16);
+  }
+
+  .divider::before {
+    inset: 0 auto 0 50%;
+    border-top: 0;
+    border-left: 1px solid var(--border-navy);
+  }
+
+  .goUp {
+    padding: var(--space-4) var(--space-2);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .goUp svg {
+    transform: rotate(180deg);
+  }
+
+  .bottom {
+    border-top: 1px solid var(--border-navy);
+  }
 }
