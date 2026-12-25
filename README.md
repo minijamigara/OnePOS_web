@@ -72,6 +72,16 @@ Tokens live in `src/styles/tokens.css` and follow *OnePOS Brand Colour Palette V
 | Ocean Teal | `#087E99` | Primary buttons and links |
 | Aqua | `#20B6B0` | Highlights on navy (too low contrast for text on white) |
 
+## Customer reviews
+
+Add genuine reviews to `src/data/testimonials.ts`. While that list is empty, `npm run dev` shows marked placeholders and the live site hides the section.
+
+## Brochure
+
+`public/downloads/onepos-company-overview.pdf` is printed from `brochure/brochure.html` (A4, no margins, background graphics on). After changing it, also update the page previews in `public/images/common/brochure`.
+
+The WhatsApp share link uses `NEXT_PUBLIC_SITE_URL`, so set it to the live address in production.
+
 ## Status
 
 Initial setup. Still to do:

@@ -41,7 +41,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-aqua);
+  outline: 2px solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -50,4 +50,46 @@ a {
   max-width: calc(var(--container-width) + 2 * var(--space-6));
   margin-inline: auto;
   padding-inline: var(--space-6);
+}
+
+.container-wide {
+  max-width: calc(var(--container-width-wide) + 2 * var(--space-6));
+}
+
+/* Focus rings need a lighter colour on navy surfaces. */
+.on-navy {
+  --focus-color: var(--brand-aqua);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary);
+  color: var(--brand-navy);
+  font-weight: var(--font-weight-semibold);
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Space above headings reached from in-page links. */
+h2[id] {
+  scroll-margin-top: var(--space-12);
 }

@@ -4,11 +4,18 @@
   --brand-navy: #0b2942;
   --brand-teal: #087e99;
   --brand-aqua: #20b6b0; /* accents on navy only: too low contrast for text on white */
+  --brand-teal-dark: color-mix(in srgb, var(--brand-teal) 80%, var(--brand-navy));
 
   /* Backgrounds */
   --background-primary: #ffffff;
   --background-secondary: #f4f8fa;
   --background-tertiary: #eaf2f5;
+
+  /* Surfaces and text on navy */
+  --surface-navy-raised: color-mix(in srgb, var(--brand-navy) 94%, white);
+  --border-navy: color-mix(in srgb, var(--brand-navy) 78%, white);
+  --text-on-navy: #ffffff;
+  --text-on-navy-secondary: var(--background-tertiary);
 
   /* Typography */
   --text-primary: #172b3a;
@@ -25,10 +32,14 @@
   --font-size-xl: 1.5rem;
   --font-size-2xl: clamp(2rem, 5vw, 3rem);
 
+  --font-size-xs: 0.75rem;
+  --font-size-number: 4rem;
+
   /* Borders */
   --border-color: #dce6eb;
   --radius-sm: 8px;
   --radius-md: 12px;
+  --radius-full: 999px;
 
   /* Spacing (4px base) */
   --space-1: 4px;
@@ -42,4 +53,10 @@
   --space-20: 80px;
 
   --container-width: 1120px;
+  --container-width-wide: 1648px;
+
+  /* Interaction */
+  --focus-color: var(--brand-teal);
+  --motion-fast: 150ms;
+  --motion-slow: 600ms;
 }

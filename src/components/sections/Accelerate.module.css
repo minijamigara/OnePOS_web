@@ -1,0 +1,162 @@
+.section {
+  padding-block: var(--space-20);
+}
+
+.panel {
+  padding: clamp(var(--space-6), 4vw, var(--space-16));
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(
+      circle at 85% 25%,
+      color-mix(in srgb, var(--brand-teal) 45%, transparent),
+      transparent 45%
+    ),
+    var(--brand-navy);
+}
+
+.top {
+  display: grid;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--brand-aqua);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.title {
+  max-width: 14em;
+  color: var(--text-on-navy);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.title > span {
+  display: block;
+}
+
+.title .accent {
+  position: relative;
+  padding-left: 1em;
+  color: var(--brand-aqua);
+  font-style: italic;
+}
+
+/* Speed lines */
+.accent::before {
+  content: "";
+  position: absolute;
+  top: 0.3em;
+  left: 0;
+  width: 0.75em;
+  height: 0.55em;
+  background:
+    linear-gradient(90deg, transparent, var(--brand-aqua)) 100% 0 / 100% 3px no-repeat,
+    linear-gradient(90deg, transparent, var(--brand-aqua)) 100% 50% / 70% 3px no-repeat,
+    linear-gradient(90deg, transparent, var(--brand-aqua)) 100% 100% / 40% 3px no-repeat;
+}
+
+.description {
+  max-width: 48ch;
+  color: var(--text-on-navy-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--border-navy);
+  border-radius: var(--radius-md);
+  background: var(--surface-navy-raised);
+  transition: border-color var(--motion-fast);
+}
+
+.card:hover {
+  border-color: var(--brand-aqua);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand-teal) 35%, transparent);
+  color: var(--brand-aqua);
+}
+
+.number {
+  color: var(--text-on-navy);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.cardTitle {
+  color: var(--text-on-navy);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cardText {
+  color: var(--text-on-navy-secondary);
+}
+
+.meter {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.meter span {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--border-navy);
+}
+
+.meter .filled {
+  background: var(--text-on-navy-secondary);
+}
+
+.meter .filled:nth-child(n + 9) {
+  background: var(--brand-aqua);
+}
+
+@media (min-width: 960px) {
+  .top {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

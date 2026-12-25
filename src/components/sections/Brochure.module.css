@@ -1,0 +1,138 @@
+.section {
+  padding-block: var(--space-20);
+}
+
+.panel {
+  display: grid;
+  align-items: center;
+  gap: var(--space-12);
+  padding: clamp(var(--space-6), 4vw, var(--space-16));
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(
+      circle at 90% 20%,
+      color-mix(in srgb, var(--brand-teal) 45%, transparent),
+      transparent 50%
+    ),
+    var(--brand-navy);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.eyebrow {
+  color: var(--brand-aqua);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.meta {
+  margin-left: var(--space-2);
+  color: var(--text-on-navy-secondary);
+}
+
+.title {
+  max-width: 13em;
+  color: var(--text-on-navy);
+  font-size: var(--font-size-2xl);
+}
+
+.description {
+  max-width: 54ch;
+  color: var(--text-on-navy-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  max-width: 700px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  padding: var(--space-4);
+  border: 1px solid var(--border-navy);
+  border-radius: var(--radius-md);
+  background: var(--surface-navy-raised);
+  color: var(--text-on-navy-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.value {
+  display: block;
+  color: var(--text-on-navy);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.stat:first-child .value {
+  color: var(--brand-aqua);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.preview {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  aspect-ratio: 400 / 430;
+}
+
+.page {
+  position: absolute;
+  width: 66%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 var(--space-4) var(--space-12) rgb(0 0 0 / 35%);
+}
+
+.back {
+  top: 2%;
+  right: 4%;
+  transform: rotate(9deg);
+}
+
+.front {
+  bottom: 2%;
+  left: 4%;
+  transform: rotate(-2deg);
+}
+
+.badge {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--space-16);
+  height: var(--space-16);
+  border-radius: var(--radius-full);
+  background: var(--brand-teal);
+  color: var(--text-on-navy);
+  font-weight: var(--font-weight-bold);
+  transform: rotate(-8deg);
+}
+
+@media (min-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .panel {
+    grid-template-columns: 3fr 2fr;
+  }
+}
