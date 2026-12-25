@@ -1,0 +1,9 @@
+.footer {
+  padding-block: var(--space-8);
+  background: var(--brand-navy);
+}
+
+.text {
+  color: var(--background-tertiary);
+  font-size: var(--font-size-sm);
+}

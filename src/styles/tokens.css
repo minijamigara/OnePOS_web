@@ -1,0 +1,45 @@
+/* OnePOS design tokens. Source: OnePOS Brand Colour Palette V1. */
+:root {
+  /* OnePOS brand */
+  --brand-navy: #0b2942;
+  --brand-teal: #087e99;
+  --brand-aqua: #20b6b0; /* accents on navy only: too low contrast for text on white */
+
+  /* Backgrounds */
+  --background-primary: #ffffff;
+  --background-secondary: #f4f8fa;
+  --background-tertiary: #eaf2f5;
+
+  /* Typography */
+  --text-primary: #172b3a;
+  --text-secondary: #526575;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: clamp(2rem, 5vw, 3rem);
+
+  /* Borders */
+  --border-color: #dce6eb;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --container-width: 1120px;
+}

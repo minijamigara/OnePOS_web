@@ -1,1 +1,81 @@
-# OnePOS_web
+# OnePOS Website
+
+Company website for **OnePOS**, a software and technology brand with a portfolio of products. Laundry POS is one product under OnePOS, not the identity of the site.
+
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js (App Router) |
+| Language | TypeScript |
+| Styling | CSS Modules / global CSS |
+| Design system | CSS variables |
+| Typography | Inter (via `next/font`) |
+| Icons | Lucide React |
+| Forms and validation | React Hook Form, Zod |
+| Rendering | Static Site Generation (SSG) |
+| Hosting | Vercel |
+| Database | Not required initially |
+
+## Getting started
+
+Requires Node.js 20.9 or later and npm.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open <http://localhost:3000>.
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Check TypeScript types |
+
+## Project structure
+
+```text
+public/            Logo, favicon and images
+src/
+  app/             Routes, root layout and global styles
+  components/      common, layout, sections and products components
+  data/            Products, navigation and company content
+  features/        Self-contained features, such as the contact form
+  styles/          Design tokens (tokens.css)
+  types/           Shared TypeScript types
+```
+
+## Routes
+
+| Path | Page |
+| --- | --- |
+| `/` | Home |
+| `/products` | Product portfolio |
+| `/products/laundry-pos` | Laundry POS |
+| `/about` | About |
+| `/contact` | Contact |
+
+## Design system
+
+Tokens live in `src/styles/tokens.css` and follow *OnePOS Brand Colour Palette V1*. Use the variables instead of hard-coded values.
+
+| Colour | Hex | Use |
+| --- | --- | --- |
+| Midnight Navy | `#0B2942` | Hero, headings, footer |
+| Ocean Teal | `#087E99` | Primary buttons and links |
+| Aqua | `#20B6B0` | Highlights on navy (too low contrast for text on white) |
+
+## Status
+
+Initial setup. Still to do:
+
+- Replace the placeholder `public/logo.svg` and `public/favicon.ico` with approved artwork
+- Build the contact form in `src/features/contact`
+- Add final page content and product images
