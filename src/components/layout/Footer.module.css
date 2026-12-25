@@ -139,6 +139,10 @@
   text-decoration: underline;
 }
 
+.social {
+  color: var(--text-on-navy-secondary);
+}
+
 .bottom {
   display: flex;
   flex-wrap: wrap;

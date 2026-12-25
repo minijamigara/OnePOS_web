@@ -1,5 +1,6 @@
 import { ArrowUp, MessageCircle } from "lucide-react";
 import Link from "next/link";
+import { SocialLinks } from "@/components/common/SocialLinks";
 import { brochure } from "@/data/brochure";
 import { company } from "@/data/company";
 import { productLinks } from "@/data/navigation";
@@ -46,6 +47,7 @@ export function Footer() {
               <span className={styles.contactAction}>Contact our team</span>
             </span>
           </Link>
+          <SocialLinks className={styles.social} />
         </div>
 
         <div className={styles.divider}>

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SocialLinks } from "@/components/common/SocialLinks";
 import { company } from "@/data/company";
 import { navigation, productLinks } from "@/data/navigation";
 import styles from "./Header.module.css";
@@ -26,6 +27,7 @@ export function Header() {
         </ul>
       </nav>
       <div className={styles.corner}>
+        <SocialLinks className={styles.social} />
         <Link href="/contact" className={styles.cta}>
           Contact us
           <span className={styles.ctaIcon}>

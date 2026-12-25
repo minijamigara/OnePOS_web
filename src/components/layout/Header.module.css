@@ -1,8 +1,21 @@
 .header {
+  /* Height of the logo row, which scrolls away on small screens so that only
+     the menu stays. */
+  --logo-row: 66px;
+
+  position: sticky;
+  z-index: 9;
+  top: calc(-1 * var(--logo-row));
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   background: var(--background-primary);
+  box-shadow: 0 1px var(--border-color);
+}
+
+/* Brings the logo row back when it is reached with the keyboard. */
+.header:has(.logo:focus-visible, .corner :focus-visible) {
+  top: 0;
 }
 
 .logo {
@@ -37,9 +50,18 @@
 }
 
 .corner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
   padding: var(--space-3);
   border-bottom-left-radius: var(--radius-md);
   background: var(--background-tertiary);
+}
+
+/* No room on phones, where the footer shows these links. */
+.social {
+  display: none;
+  color: var(--brand-navy);
 }
 
 .cta {
@@ -70,8 +92,15 @@
   color: var(--text-on-navy);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 520px) {
+  .social {
+    display: flex;
+  }
+}
+
+@media (min-width: 1100px) {
   .header {
+    top: 0;
     grid-template-columns: auto 1fr auto;
   }
 

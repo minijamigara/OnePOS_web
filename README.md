@@ -94,5 +94,6 @@ Initial setup. Still to do:
 
 - Replace the placeholder `public/logo.svg` and `public/favicon.ico` with approved artwork
 - Have the draft policies in `src/data/policies.ts` reviewed, and update them if the site starts collecting data
+- Add the social media addresses in `src/data/social.ts`. The live site hides a network until its address is set
 - Add contact details in `src/data/contact.ts`. The live site hides the contact form until `formEmail` is set
 - Add final page content and product images

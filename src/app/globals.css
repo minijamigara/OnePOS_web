@@ -6,6 +6,11 @@
   box-sizing: border-box;
 }
 
+/* Keeps headings and focused items clear of the fixed header. */
+html {
+  scroll-padding-top: var(--header-height);
+}
+
 body {
   margin: 0;
   min-height: 100vh;

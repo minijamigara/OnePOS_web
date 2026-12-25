@@ -56,8 +56,25 @@
   --container-width: 1120px;
   --container-width-wide: 1648px;
 
+  /* Part of the header that stays in view on scroll: two menu rows on phones */
+  --header-height: 84px;
+
   /* Interaction */
   --focus-color: var(--brand-teal);
   --motion-fast: 150ms;
   --motion-slow: 600ms;
+}
+
+/* One menu row */
+@media (min-width: 520px) {
+  :root {
+    --header-height: 50px;
+  }
+}
+
+/* Logo, menu and button in one row */
+@media (min-width: 1100px) {
+  :root {
+    --header-height: 74px;
+  }
 }
