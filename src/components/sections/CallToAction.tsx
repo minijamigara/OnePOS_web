@@ -1,6 +1,7 @@
 import { ArrowRight, Check, FileDown } from "lucide-react";
 import { ButtonLink } from "@/components/common/ButtonLink";
 import { brochure } from "@/data/brochure";
+import { laundryPos } from "@/data/products";
 import styles from "./CallToAction.module.css";
 import { GarmentTag } from "./GarmentTag";
 
@@ -19,8 +20,8 @@ export function CallToAction() {
             <ButtonLink href="/contact">
               Contact us <ArrowRight size={18} aria-hidden />
             </ButtonLink>
-            <ButtonLink href="/products" variant="outline">
-              Explore products
+            <ButtonLink href={laundryPos.href} variant="outline">
+              Explore {laundryPos.name}
             </ButtonLink>
           </div>
           <p className={styles.note}>

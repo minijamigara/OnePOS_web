@@ -2,16 +2,13 @@ import { ArrowUp, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { brochure } from "@/data/brochure";
 import { company } from "@/data/company";
-import { products } from "@/data/products";
+import { productLinks } from "@/data/navigation";
 import styles from "./Footer.module.css";
 
 const columns = [
   {
     title: "Products",
-    links: [
-      { label: "All products", href: "/products" },
-      ...products.map(({ name, slug }) => ({ label: name, href: `/products/${slug}` })),
-    ],
+    links: productLinks,
   },
   {
     title: "Explore",
