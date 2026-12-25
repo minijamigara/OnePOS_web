@@ -1,0 +1,60 @@
+.section {
+  padding-block: var(--space-20);
+}
+
+.policy {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--border-color);
+}
+
+.intro {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+/* Reached from the footer links. */
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  scroll-margin-top: var(--space-12);
+}
+
+.contact {
+  color: var(--brand-teal-dark);
+  font-weight: var(--font-weight-semibold);
+  text-underline-offset: 4px;
+}
+
+.clauses {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.clauseTitle {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.clauseText {
+  max-width: 70ch;
+  margin: var(--space-1) 0 0;
+}
+
+@media (min-width: 960px) {
+  .policy {
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-16);
+  }
+
+  .intro {
+    position: sticky;
+    top: var(--space-12);
+    align-self: start;
+  }
+}

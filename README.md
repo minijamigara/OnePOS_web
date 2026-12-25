@@ -61,7 +61,7 @@ src/
 | `/pricing` | Pricing (placeholder) |
 | `/hardware` | Hardware |
 | `/about` | About Us |
-| `/contact` | Contact |
+| `/contact` | Contact Us |
 
 ## Adding a product
 
@@ -93,5 +93,6 @@ The WhatsApp share link uses `NEXT_PUBLIC_SITE_URL`, so set it to the live addre
 Initial setup. Still to do:
 
 - Replace the placeholder `public/logo.svg` and `public/favicon.ico` with approved artwork
-- Build the contact form in `src/features/contact`
+- Have the draft policies in `src/data/policies.ts` reviewed, and update them if the site starts collecting data
+- Add contact details in `src/data/contact.ts`. The live site hides the contact form until `formEmail` is set
 - Add final page content and product images

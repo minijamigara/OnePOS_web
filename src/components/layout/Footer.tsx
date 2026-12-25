@@ -3,6 +3,7 @@ import Link from "next/link";
 import { brochure } from "@/data/brochure";
 import { company } from "@/data/company";
 import { productLinks } from "@/data/navigation";
+import { policies } from "@/data/policies";
 import styles from "./Footer.module.css";
 
 const columns = [
@@ -84,6 +85,13 @@ export function Footer() {
       </div>
       <div className={`container container-wide ${styles.bottom}`}>
         <p className={styles.text}>© {company.name}</p>
+        <ul className={styles.policies}>
+          {policies.map(({ id, title }) => (
+            <li key={id}>
+              <Link href={`/about#${id}`}>{title}</Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

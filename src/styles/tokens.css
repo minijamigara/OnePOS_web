@@ -20,6 +20,7 @@
   /* Typography */
   --text-primary: #172b3a;
   --text-secondary: #526575;
+  --error-color: #b42318;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/common/PageHero";
+import { ContactSection } from "@/features/contact/ContactSection";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description: "Talk to the OnePOS team about your business.",
+};
 
-// The contact form will live in src/features/contact.
 export default function ContactPage() {
-  return <PageHero title="Contact" description="Our contact form is coming soon." />;
+  return <ContactSection />;
 }

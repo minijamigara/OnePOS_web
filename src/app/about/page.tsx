@@ -1,9 +1,24 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/common/PageHero";
-import { company } from "@/data/company";
+import { AboutHero } from "@/components/about/AboutHero";
+import { AboutStory } from "@/components/about/AboutStory";
+import { Policies } from "@/components/about/Policies";
+import { Principles } from "@/components/about/Principles";
+import { CallToAction } from "@/components/sections/CallToAction";
+import { aboutHero } from "@/data/about";
 
-export const metadata: Metadata = { title: "About Us" };
+export const metadata: Metadata = {
+  title: "About Us",
+  description: aboutHero.description,
+};
 
 export default function AboutPage() {
-  return <PageHero title={`About ${company.name}`} description={company.description} />;
+  return (
+    <>
+      <AboutHero />
+      <AboutStory />
+      <Principles />
+      <Policies />
+      <CallToAction />
+    </>
+  );
 }
