@@ -58,7 +58,9 @@ src/
 | --- | --- |
 | `/` | Home |
 | `/laundry-pos` | Laundry POS |
-| `/about` | About |
+| `/pricing` | Pricing (placeholder) |
+| `/hardware` | Hardware |
+| `/about` | About Us |
 | `/contact` | Contact |
 
 ## Adding a product

@@ -14,5 +14,7 @@ export const productLinks: NavLink[] = products.map(({ menuLabel, href }) => ({
 export const navigation: { label: string; href?: string }[] = [
   { label: "Home", href: "/" },
   { label: "Products" },
-  { label: "About", href: "/about" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Hardware", href: "/hardware" },
+  { label: "About Us", href: "/about" },
 ];
