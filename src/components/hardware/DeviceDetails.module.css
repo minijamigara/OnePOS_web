@@ -1,0 +1,124 @@
+.section {
+  padding-block: var(--space-20);
+}
+
+.devices {
+  margin: var(--space-8) 0 var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.device {
+  display: grid;
+  align-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.number {
+  /* Filled over the stroke, which hides overlapping lines inside the digits. */
+  color: var(--background-primary);
+  font-size: 5rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px var(--brand-teal);
+}
+
+.icon {
+  display: grid;
+  justify-self: end;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: var(--background-tertiary);
+  color: var(--brand-teal);
+}
+
+.name,
+.intro p {
+  grid-column: 1 / -1;
+}
+
+.name {
+  font-size: var(--font-size-2xl);
+}
+
+.intro p {
+  max-width: 55ch;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--background-secondary);
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  height: 280px;
+  border-radius: var(--radius-sm);
+  background: var(--background-tertiary);
+}
+
+.drawing {
+  width: 75%;
+  height: 200px;
+}
+
+.checks {
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.check + .check {
+  border-top: 1px dashed var(--border-color);
+}
+
+.check dt {
+  color: var(--text-secondary);
+}
+
+.check dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: 640px) {
+  .card {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .checks {
+    padding-block: var(--space-3);
+  }
+}
+
+@media (min-width: 1100px) {
+  .device {
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-16);
+  }
+}

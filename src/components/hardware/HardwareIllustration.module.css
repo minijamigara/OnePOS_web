@@ -1,0 +1,84 @@
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: var(--background-tertiary);
+}
+
+.navy {
+  fill: var(--brand-navy);
+}
+
+.dark {
+  fill: var(--border-navy);
+}
+
+.white {
+  fill: var(--background-primary);
+}
+
+.teal {
+  fill: var(--brand-teal);
+}
+
+.aqua {
+  fill: var(--brand-aqua);
+}
+
+.tile {
+  fill: var(--border-color);
+}
+
+.menu {
+  fill: var(--text-on-navy);
+  opacity: 0.5;
+}
+
+.metal {
+  fill: var(--text-secondary);
+}
+
+.shadow {
+  fill: var(--brand-navy);
+  opacity: 0.12;
+}
+
+.outline {
+  stroke: var(--text-secondary);
+}
+
+.print {
+  stroke: var(--text-secondary);
+  stroke-width: 3;
+}
+
+.vent {
+  stroke: var(--border-navy);
+  stroke-width: 2;
+}
+
+.marker {
+  fill: var(--brand-teal);
+  stroke: var(--background-primary);
+  stroke-width: 4;
+}
+
+.number {
+  fill: var(--text-on-navy);
+  font-size: 17px;
+  font-weight: var(--font-weight-bold);
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+/* The drawing shrinks on phones, so the numbers grow to stay readable. */
+@media (max-width: 639px) {
+  .marker {
+    r: 25px;
+  }
+
+  .number {
+    font-size: 27px;
+  }
+}
